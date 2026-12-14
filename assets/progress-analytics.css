@@ -101,3 +101,22 @@
 #league .stats-progress .pg-archive{max-width:100%;overflow-x:auto;scrollbar-color:#776347 #0b1315}
 #league .stats-progress .pg-archive table{min-width:830px}
 @media(max-width:720px){#league .stat-home-head{padding:12px}#league .stat-home-jumps a{flex:1;min-width:125px;text-align:center;padding:9px 7px}#league .stat-home-section{margin:12px 0 23px}}
+
+
+/* Single-page Fantasy statistics: every public section is visible on the homepage. */
+body.stats-single-page .layout{display:block;min-width:0;margin-top:12px}
+body.stats-single-page .main{width:100%;min-width:0;padding:clamp(10px,2.1vw,22px)}
+body.stats-single-page .stats-home-nav{position:sticky;top:0;z-index:75;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px solid #5b5238;border-radius:12px;background:rgba(9,17,17,.97);box-shadow:0 8px 26px #0006;backdrop-filter:blur(8px)}
+body.stats-single-page .stats-home-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 13px;border:1px solid #5d5948;border-radius:8px;background:#1a2221;color:#e8d2a4;font:800 12px/1.25 Arial,sans-serif;white-space:nowrap;text-decoration:none}
+body.stats-single-page .stats-home-nav a:hover,body.stats-single-page .stats-home-nav a:focus-visible{background:#654a20;border-color:#c49c50;color:#ffe1a3}
+body.stats-single-page #league .stat-home-section{scroll-margin-top:94px}
+body.stats-single-page #league .stat-home-head{margin-bottom:13px}
+body.stats-single-page #league .stat-home-head p{max-width:970px}
+body.stats-single-page #league .stats-club,body.stats-single-page #league .stats-rules{margin-top:24px;padding-top:12px;border-top:1px solid #56452c}
+body.stats-single-page #league .stats-club h4,body.stats-single-page #league .stats-rules h4{margin:0 0 9px;color:#edcf94;font:700 clamp(19px,2.5vw,25px)/1.25 Georgia,serif}
+body.stats-single-page #league .stats-club>p{margin:0 0 10px;color:#bac8c5;font:12px/1.5 Arial,sans-serif}
+body.stats-single-page #league .stats-club-list{width:100%;max-width:100%;overflow-x:auto;border-radius:9px;scrollbar-color:#776347 #0b1315}
+body.stats-single-page #league .stats-club-list table{min-width:650px}
+body.stats-single-page .main th:nth-child(4),body.stats-single-page .main td:nth-child(4){display:table-cell}
+body.stats-single-page #league .stats-rules .rules{max-width:none}
+@media(max-width:720px){body.stats-single-page .stats-home-nav{gap:5px;padding:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}body.stats-single-page .stats-home-nav a{min-width:max-content;padding:9px 10px;font-size:11px}body.stats-single-page .main{padding:10px}body.stats-single-page #league .stat-home-head h3{margin-top:7px}}
