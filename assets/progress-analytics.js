@@ -478,7 +478,7 @@ let retries=0;
 })();
 })();
 
-/* Actual lineup ceiling and coach efficiency; player forecasts use strictly prior rounds. */
+/* Standard x2 captain, highest prior average benchmark, no special-card bonuses. */
 (function mountEfficiency(model){
   "use strict";
   const root=document.getElementById("progressAnalytics");
@@ -508,12 +508,12 @@ let retries=0;
   #rambEfficiency .ef-error{color:#f3a5a5}
   @media(max-width:600px){#rambEfficiency .ef-grid{grid-template-columns:1fr}}
   </style>
-  <div class="ef-head"><div><div class="pg-eyebrow">✦ FANTASY ANALITIKA</div><div class="ef-title">Komandos potencialo išnaudojimas</div><p class="ef-muted">100 % – geriausia sudėtis pagal faktinius pasirinkto turo žaidėjų rezultatus. Žaidėjų pasirodymas lyginamas su iki turo turėta prognoze.</p></div><button id="efRefresh" type="button">Atnaujinti</button></div>
+  <div class="ef-head"><div><div class="pg-eyebrow">✦ FANTASY ANALITIKA</div><div class="ef-title">Komandos potencialo išnaudojimas</div><p class="ef-muted">100 % – geriausia faktinė sudėtis, kai kapitonu ×2 skiriamas didžiausią iki turo turėtą FPTS vidurkį turintis žaidėjas. Specialių kortelių bonusai neįskaitomi.</p></div><button id="efRefresh" type="button">Atnaujinti</button></div>
   <div class="ef-filters"><label>KOMANDA<select id="efTeam" aria-label="Komanda"></select></label><label>TURAS<select id="efRound" aria-label="Turas"></select></label></div>
   <p id="efStatus" class="ef-muted" role="status">Jungiamasi prie Supabase…</p>
   <div id="efBody" aria-live="polite"></div>
-  <p class="ef-muted">Coach Efficiency = įskaityti individualūs FPTS / faktinis maksimalus FPTS. Player Performance = oficialūs turo FPTS / pasirinktos sudėties prognozė iš ankstesnių turų. Coach Efficiency yra vertinimas po turo, ne sprendimo prognozė.</p>
-  <p class="ef-muted">Metodika: 5 pagrindiniai (100 %, kapitonas 200 % / 300 %), šeštasis 100 %, kiti keturi 50 % (su Bench Boost visi 100 %). Optimizuojama iš 10 dokumentuotų aktyvių žaidėjų pagal pozicijas: 1–2 C, 1–3 F, 1–3 G. Ankstesni daugikliai pašalinami; įrašyti nuliniai aktyvių žaidėjų rezultatai įtraukiami. Žaidėjui be istorijos naudojamas iki turo sukauptas lygos jo pozicijos vidurkis (jei nėra – bendras vidurkis). Nežinomi suolo koeficientai vertinami pagal 100 % šeštojo žaidėjo taisyklę, kiti – 50 %. „Inactive“ neįtraukiami, nes jų istorija nepilna. Oficialūs komandos FPTS rodomi atskirai; jei jie nesutampa su individualių taškų suma, Coach Efficiency naudoja individualių taškų sumą. </p>`;
+  <p class="ef-muted">Coach Efficiency = standartiniai faktiniai FPTS / optimalaus lineupo FPTS su kapitonu pagal ankstesnį vidurkį. Player Performance = standartiniai faktiniai FPTS / pasirinktos sudėties prognozė iš ankstesnių turų. Coach Efficiency gali viršyti 100 %, jei kitaip parinktas kapitonas pasirodė geriau. Absoliutus maksimumas pateikiamas atskirai.</p>
+  <p class="ef-muted">Metodika: 5 pagrindiniai (100 %, kapitonas visada ×2), šeštasis 100 %, kiti keturi 50 %. Triple Captain ir Bench Boost daugikliai pašalinami prieš skaičiuojant; Bench Boost ture šeštasis standartizuojamas pagal didžiausią ankstesnį suolo vidurkį. Optimizuojama iš 10 dokumentuotų aktyvių žaidėjų pagal pozicijas: 1–2 C, 1–3 F, 1–3 G. Ankstesni daugikliai pašalinami; įrašyti nuliniai aktyvių žaidėjų rezultatai įtraukiami. Žaidėjui be istorijos naudojamas iki turo sukauptas lygos jo pozicijos vidurkis (jei nėra – bendras vidurkis). Nežinomi suolo koeficientai vertinami pagal 100 % šeštojo žaidėjo taisyklę, kiti – 50 %. „Inactive“ neįtraukiami, nes jų istorija nepilna. Oficialūs komandos FPTS rodomi atskirai; abu efektyvumo rodikliai remiasi standartizuotais individualiais FPTS. </p>`;
   root.appendChild(panel);
   const $=id=>panel.querySelector("#"+id), teamSel=$("efTeam"), roundSel=$("efRound"), body=$("efBody"),status=$("efStatus");
   let teams=[], rows=[], busy=false, latest=null;
@@ -528,20 +528,22 @@ let retries=0;
     const row=rows.find(x=>x.round===round&&x.team===t);
     if(!row){el("p","Nėra pasirinkto turo duomenų.",body,"ef-muted");return;}
     if(row.error){el("p",row.error,body,"ef-error");return;}
-    el("p",`${round} turas · prognozė iš 1–${round-1} turų · ${row.boost?"Bench Boost · ":""}${row.mult===3?"Triple Captain · ":""}${row.estimated?row.estimated+" žaidėjų įverčiai be asmeninės istorijos":"Visi žaidėjai turi ankstesnių rezultatų"}`,body,"ef-muted");
+    el("p",`${round} turas · prognozė iš 1–${round-1} turų · ${row.special?"Specialios kortelės bonusas pašalintas · ":""}${row.estimated?row.estimated+" žaidėjų įverčiai be asmeninės istorijos":"Visi žaidėjai turi ankstesnių rezultatų"}`,body,"ef-muted");
     const grid=el("div",null,body,"ef-grid");
-    metric(grid,"Maksimali įmanoma sudėtis",row.maximum>0?100:null,fmt(row.maximum)+" FPTS · faktinis maksimumas");
-    metric(grid,"Coach Efficiency",row.coachEfficiency,fmt(row.individualSum)+" / "+fmt(row.maximum)+" FPTS",true);
-    metric(grid,"Player Performance",row.playerPerformance,fmt(row.actual)+" / "+fmt(row.chosen)+" FPTS");
-    table(body,["Turo taškai","FPTS"],[{cells:["Maksimaliai įmanoma (100 %)",fmt(row.maximum)]},{cells:["Faktiškai surinkta (oficialiai)",fmt(row.actual)]},{cells:["Pasirinktos sudėties prognozė iki turo",fmt(row.chosen)]},{cells:["Neišnaudoti FPTS dėl sudėties",fmt(row.lost)]}]);
+    metric(grid,"Optimal Lineup",row.maximum>0?100:null,fmt(row.maximum)+" FPTS · "+row.best.cap.player_name+" ×2");
+    metric(grid,"Coach Efficiency",row.coachEfficiency,fmt(row.standard)+" / "+fmt(row.maximum)+" FPTS",true);
+    metric(grid,"Player Performance",row.playerPerformance,fmt(row.standard)+" / "+fmt(row.chosen)+" FPTS");
+    table(body,["Turo taškai","FPTS"],[{cells:["Optimal Lineup · kapitonas pagal vidurkį (100 %)",fmt(row.maximum)]},{cells:["Absoliutus maksimumas · kapitonas pagal faktą",fmt(row.absolute)]},{cells:["Faktas be specialių bonusų",fmt(row.standard)]},{cells:["Faktiškai surinkta (oficialiai)",fmt(row.actual)]},{cells:["Pasirinktos sudėties prognozė iki turo",fmt(row.chosen)]},{cells:[row.lost>=0?"Atsilikimas nuo etalono":"Etalonas viršytas",fmt(Math.abs(row.lost))]}]);
+    el("p","Faktinis kapitonas: "+row.actualCaptain.player_name+" ×2 · Optimalus kapitonas: "+row.best.cap.player_name+" ×2 (vid. "+fmt(row.best.cap.avg)+" FPTS"+(row.best.cap.samples?"":"; įvertis")+")",body,"ef-muted");
+    if(row.boostSixth)el("p","Bench Boost normalizuotas: šeštasis pagal ankstesnį vidurkį – "+row.boostSixth+".",body,"ef-muted");
     if(row.inferred||row.ambiguous)el("p","Suolo 100 % pozicija "+(row.inferred?"atkurta pagal vienintelį nepažymėtą žaidėją: "+row.inferred+".":"nepilnai dokumentuota; prognozė apytikslė."),body,"ef-muted");
-    if(Math.abs(row.actual-row.individualSum)>0.001)el("p","Pastaba: individualių įrašų suma ("+fmt(row.individualSum)+") skiriasi nuo oficialaus rezultato. Coach Efficiency skaičiuojamas iš individualios sumos; Player Performance – iš oficialaus rezultato.",body,"ef-muted");
+    if(Math.abs(row.actual-row.individualSum)>0.001)el("p","Pastaba: individualių įrašų suma ("+fmt(row.individualSum)+") skiriasi nuo oficialaus rezultato. Abu rodikliai skaičiuojami iš standartizuotų individualių FPTS.",body,"ef-muted");
     const details=el("details",null,body);el("summary","Faktinė optimali sudėtis ir ankstesni žaidėjų vidurkiai",details);
-    const bestWeights=new Map(row.best.start.map(x=>[x.player_name+"|"+x.euroleague_team,x===row.best.cap?row.mult:1]));
-    for(const x of row.best.other)bestWeights.set(x.player_name+"|"+x.euroleague_team,row.boost||x===row.best.sixth?1:.5);
-    table(details,["Žaidėjas","Poz.","Ankstesni turai","Vid. FPTS","Turo FPTS (be daugiklių)","Pasirinktas %","Optimalus %"],row.lineup.slice().sort((a,b)=>b.rawFpts-a.rawFpts).map(x=>({cells:[x.player_name+" ("+x.euroleague_team+")",x.player_position,x.samples?String(x.samples):"Įvertis*",fmt(x.avg),fmt(x.rawFpts),String(x.weight*100)+" %",String(bestWeights.get(x.player_name+"|"+x.euroleague_team)*100)+" %"]})));
+    const bestWeights=new Map(row.best.start.map(x=>[x.player_name+"|"+x.euroleague_team,x===row.best.cap?2:1]));
+    for(const x of row.best.other)bestWeights.set(x.player_name+"|"+x.euroleague_team,x===row.best.sixth?1:.5);
+    table(details,["Žaidėjas","Poz.","Ankstesni turai","Vid. FPTS","Turo FPTS (be daugiklių)","Pasirinktas %","Optimalus %"],row.lineup.slice().sort((a,b)=>b.rawFpts-a.rawFpts).map(x=>({cells:[x.player_name+" ("+x.euroleague_team+")",x.player_position,x.samples?String(x.samples):"Įvertis*",fmt(x.avg),fmt(x.rawFpts),x===row.actualCaptain?"×2 (C)":String(x.weight*100)+" %",x===row.best.cap?"×2 (C)":String(bestWeights.get(x.player_name+"|"+x.euroleague_team)*100)+" %"]})));
     const compare=el("details",null,body);compare.open=true;el("summary","Visos komandos · "+round+" turas",compare);
-    table(compare,["Komanda","Faktas","Maks. FPTS","Neišnaudota","Coach %","Player %"],rows.filter(x=>x.round===round).sort((a,b)=>(b.coachEfficiency??-Infinity)-(a.coachEfficiency??-Infinity)).map(x=>({selected:x.team===t,cells:[teams.find(t=>t.id===x.team)?.team_name||"—",fmt(x.actual),fmt(x.maximum),fmt(x.lost),pct(x.coachEfficiency),pct(x.playerPerformance)]})));
+    table(compare,["Komanda","Faktas (stand.)","Optimal Lineup","Skirtumas nuo etalono","Coach %","Player %"],rows.filter(x=>x.round===round).sort((a,b)=>(b.coachEfficiency??-Infinity)-(a.coachEfficiency??-Infinity)).map(x=>({selected:x.team===t,cells:[teams.find(t=>t.id===x.team)?.team_name||"—",fmt(x.standard),fmt(x.maximum),fmt(-x.lost),pct(x.coachEfficiency),pct(x.playerPerformance)]})));
   }
   async function pages(make){
     const all=[];for(let from=0;;from+=500){const r=await make().range(from,from+499);if(r.error)throw r.error;const page=r.data||[];all.push(...page);if(page.length<500)return all;}
@@ -589,19 +591,21 @@ let retries=0;
     const boost=bench.length===5&&full.length===5;
     return {boost,ambiguous:full.length===0&&unknown.length!==1||full.length>1&&!boost,
       inferred:inferred?inferred.player_name:null,
-      rows:roster.map(x=>{const weight=x.roster_status==="starter"?Math.max(1,n(x.captain_multiplier)||1):boost||n(x.bench_pct)===100||x===inferred?1:0.5;
-      return {...x,weight,rawFpts:x.fpts/weight};})};
+      rows:roster.map(x=>{const recordedWeight=x.roster_status==="starter"?Math.max(1,n(x.captain_multiplier)||1):boost||n(x.bench_pct)===100||x===inferred?1:0.5;
+      return {...x,recordedWeight,rawFpts:x.fpts/recordedWeight};})};
   }
-  function optimize(lineup,mult,boost){
+  const byAvg=(a,b)=>(b.avg??-Infinity)-(a.avg??-Infinity)||key(a).localeCompare(key(b));
+  const byRaw=(a,b)=>b.rawFpts-a.rawFpts||key(a).localeCompare(key(b));
+  function optimize(lineup,fixedCaptain){
     let maximum=-Infinity,best=null;
     for(let mask=0;mask<1024;mask++){
       const start=lineup.filter((x,i)=>mask&(1<<i));
-      if(start.length!==5)continue;
+      if(start.length!==5||(fixedCaptain&&!start.includes(fixedCaptain)))continue;
       const c=start.filter(x=>x.player_position==="Center").length,f=start.filter(x=>x.player_position==="Forward").length,g=start.filter(x=>x.player_position==="Guard").length;
       if(c<1||c>2||f<1||f>3||g<1||g>3)continue;
       const other=lineup.filter((x,i)=>!(mask&(1<<i)));
-      const cap=start.reduce((a,b)=>a.rawFpts>=b.rawFpts?a:b),sixth=other.reduce((a,b)=>a.rawFpts>=b.rawFpts?a:b);
-      const value=start.reduce((s,x)=>s+x.rawFpts,0)+(mult-1)*cap.rawFpts+other.reduce((s,x)=>s+x.rawFpts*(boost||x===sixth?1:0.5),0);
+      const cap=fixedCaptain||start.slice().sort(byRaw)[0],sixth=other.slice().sort(byRaw)[0];
+      const value=start.reduce((s,x)=>s+x.rawFpts,0)+cap.rawFpts+other.reduce((s,x)=>s+x.rawFpts*(x===sixth?1:0.5),0);
       if(value>maximum){maximum=value;best={start,other,cap,sixth};}
     }
     return {maximum,best};
@@ -620,15 +624,20 @@ let retries=0;
         if(active.length!==10||active.filter(x=>x.roster_status==="starter").length!==5||active.filter(x=>x.roster_status==="bench").length!==5)row.error="Trūksta 10 žaidėjų sudėties duomenų.";
         else{
           const lineup=active.map(x=>{const h=history.get(key(x));return {...x,avg:h?mean(h.values):byPosition[x.player_position]??leagueMean,samples:h?h.values.length:0};});
-          const mult=Math.max(2,...lineup.filter(x=>x.roster_status==="starter").map(x=>n(x.captain_multiplier)||1));
-          const {maximum,best}=optimize(lineup,mult,prep.boost);
+          const actualCaptain=lineup.find(x=>x.roster_status==="starter"&&n(x.captain_multiplier)>=2);
+          const ranked=lineup.filter(x=>x.avg!==null).sort(byAvg);
+          const fixedCaptain=ranked[0];
+          const boostSixth=prep.boost?lineup.filter(x=>x.roster_status==="bench").sort(byAvg)[0]:null;
+          for(const x of lineup)x.weight=x.roster_status==="starter"?(x===actualCaptain?2:1):prep.boost?(x===boostSixth?1:0.5):x.recordedWeight;
+          const {maximum,best}=optimize(lineup,fixedCaptain);
+          const absolute=optimize(lineup,null).maximum;
           const individualSum=lineup.reduce((s,x)=>s+x.fpts,0);
+          const standard=lineup.reduce((s,x)=>s+x.rawFpts*x.weight,0);
           const chosen=lineup.some(x=>x.avg===null)?null:lineup.reduce((s,x)=>s+x.avg*x.weight,0);
-          // The coach numerator must use the same individual observations as the counterfactual maximum.
-          // Official round points are retained for the player-vs-expectation metric.
+          const special=prep.boost||lineup.some(x=>n(x.captain_multiplier)>2);
           const pct=(a,b)=>b!=null&&b>0?100*a/b:null;
-          if(!best||maximum<individualSum-1e-8)row.error="Nepavyko patikimai atkurti leistinos sudėties.";
-          else Object.assign(row,{chosen,maximum,coachEfficiency:pct(individualSum,maximum),playerPerformance:pct(actual,chosen),lineup,best,mult,boost:prep.boost,inferred:prep.inferred,ambiguous:prep.ambiguous,estimated:lineup.filter(x=>!x.samples).length,individualSum,lost:maximum-individualSum});
+          if(!best||!actualCaptain||!fixedCaptain||absolute<standard-1e-8)row.error="Nepavyko patikimai atkurti leistinos sudėties.";
+          else Object.assign(row,{chosen,maximum,absolute,standard,coachEfficiency:pct(standard,maximum),playerPerformance:pct(standard,chosen),lineup,best,actualCaptain,boost:prep.boost,boostSixth:boostSixth?.player_name??null,special,inferred:prep.inferred,ambiguous:prep.ambiguous,estimated:lineup.filter(x=>!x.samples).length,individualSum,lost:maximum-standard});
         }
         out.push(row);
       }
