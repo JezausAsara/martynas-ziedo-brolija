@@ -462,7 +462,7 @@ function bind(){
   $("pgRefresh").addEventListener("click",fetchScores);
   $("pgExportCsv").addEventListener("click",downloadCsv);
   $("pgExportSvg").addEventListener("click",downloadSvg);
-  const nav=document.querySelector("#nav button[data-tab='league']");
+  const nav=document.querySelector("#nav a[href='#progress']");
   if(nav)nav.addEventListener("click",()=>{if(!state.lastUpdated||Date.now()-state.lastUpdated.getTime()>8000)fetchScores()});
   document.addEventListener("visibilitychange",()=>{
     if(!document.hidden&&root.closest(".section.active"))fetchScores();
@@ -601,7 +601,7 @@ let retries=0;
     finally{busy=false;$("efRefresh").disabled=false;}
   }
   teamSel.addEventListener("change",render);roundSel.addEventListener("change",render);$("efRefresh").addEventListener("click",refresh);
-  const nav=document.querySelector("#nav button[data-tab='league']");if(nav)nav.addEventListener("click",refresh);
+  const nav=document.querySelector("#nav a[href='#progress']");if(nav)nav.addEventListener("click",refresh);
   setInterval(()=>{if(!document.hidden&&root.closest(".section.active"))refresh();},60000);
   let tries=0;(function connect(){if(window.rpgSupabase){refresh();return;}if(++tries<100)setTimeout(connect,100);else status.textContent="Nepavyko prisijungti prie Supabase."})();
 })(function efficiencyModel(teams,scores,raw,draft){
