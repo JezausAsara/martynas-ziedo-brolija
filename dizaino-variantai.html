@@ -237,6 +237,7 @@ document.querySelectorAll(".themeButton").forEach(button=>button.addEventListene
  el("site").dataset.theme=theme;
  document.querySelectorAll(".themeButton").forEach(b=>b.setAttribute("aria-pressed",b===button?"true":"false"));
  el("themeCaption").textContent=captions[theme];
+ draw();
 }));
 const chips=el("teamFilters");
 teams.forEach(t=>{
