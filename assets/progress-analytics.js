@@ -526,9 +526,36 @@ let retries=0;
   function el(tag,txt,parent,cls){const node=document.createElement(tag);if(txt!=null)node.textContent=txt;if(cls)node.className=cls;if(parent)parent.appendChild(node);return node;}
   function table(parent,headers,entries){const scroll=el("div",null,parent,"ef-scroll"), tab=el("table",null,scroll), head=el("tr",null,el("thead",null,tab));headers.forEach(h=>el("th",h,head).scope="col");const tbody=el("tbody",null,tab);for(const entry of entries){const tr=el("tr",null,tbody,entry.selected?"ef-selected":"");for(const v of entry.cells)el("td",v,tr);}}
   function metric(parent,title,v,description,deviation=false){const card=el("div",null,parent,"ef-card");el("b",title,card);const num=el("strong",deviation?deltaPct(v):pct(v),card,"ef-number");const benchmark=deviation?0:100;num.style.color=v==null?"#b8b2a7":v>=benchmark?"#8bd3a0":v>=benchmark-10?"#f4d18e":"#efab80";el("div",description,card,"ef-muted");}
+  function summarizeRounds(rows){
+  const valid=rows.filter(x=>!x.error);
+  const mean=key=>{const values=valid.map(x=>x[key]).filter(Number.isFinite);return {value:values.length?values.reduce((s,v)=>s+v,0)/values.length:null,count:values.length};};
+  const comparable=valid.filter(x=>Number.isFinite(x.coachEfficiency));
+  const performances=valid.filter(x=>Number.isFinite(x.playerPerformance));
+  const paired=(list,key)=>list.length?list.reduce((s,x)=>s+x[key],0)/list.length:null;
+  return {total:rows.length,optimal:mean("maximum"),coach:mean("coachEfficiency"),player:mean("playerPerformance"),coachActual:paired(comparable,"coachActual"),coachOptimal:paired(comparable,"maximum"),coachGap:paired(comparable,"coachGap"),playerActual:paired(performances,"playerActual"),playerExpected:paired(performances,"playerExpected"),playerDelta:paired(performances,"playerDelta")};
+}
+  function renderAll(t){
+    const selected=rows.filter(x=>x.team===t).sort((a,b)=>a.round-b.round);
+    if(!selected.length){el("p","Nėra komandos duomenų.",body,"ef-muted");return;}
+    const s=summarizeRounds(selected),first=selected[0].round,last=selected[selected.length-1].round;
+    const coverage=m=>m.count+"/"+s.total+" turų";
+    el("p","Visi turai · "+first+"–"+last+" · aritmetinis turų rodiklių vidurkis. Kiekvienas turas turi vienodą svorį; trūkstamos reikšmės praleidžiamos, o ne pakeičiamos nuliais.",body,"ef-muted");
+    const grid=el("div",null,body,"ef-grid");
+    const optimal=el("div",null,grid,"ef-card");el("b","Optimal Lineup · vidurkis",optimal);el("strong",fmt(s.optimal.value)+" FPTS",optimal,"ef-number");el("div",coverage(s.optimal)+" · teorinis potencialas per turą (100 %)",optimal,"ef-muted");
+    metric(grid,"Coach Efficiency · vidurkis",s.coach.value,coverage(s.coach)+" · vid. faktas "+fmt(s.coachActual)+" FPTS");
+    metric(grid,"Player Performance · vidurkis",s.player.value,coverage(s.player)+" · vid. nukrypimas "+signed(s.playerDelta)+" FPTS",true);
+    table(body,["Vidutiniai turo taškai","FPTS"],[{cells:["Optimal Lineup",fmt(s.optimal.value)]},{cells:["Faktas be specialių bonusų (Coach turai)",fmt(s.coachActual)]},{cells:["Optimal Lineup (tie patys Coach turai)",fmt(s.coachOptimal)]},{cells:["Faktas − teorinis potencialas (Coach turai)",signed(s.coachGap)]},{cells:["10 žaidėjų vidurkių suma (Player turai)",fmt(s.playerExpected)]},{cells:["10 žaidėjų faktinių FPTS suma (Player turai)",fmt(s.playerActual)]},{cells:["Vid. žaidėjų nukrypimas (Player turai)",signed(s.playerDelta)]}]);
+    const compare=el("details",null,body);compare.open=true;el("summary","Visos komandos · sezono vidurkiai",compare);
+    const summaries=teams.map(team=>({team,...summarizeRounds(rows.filter(x=>x.team===team.id))})).sort((a,b)=>(b.coach.value??-Infinity)-(a.coach.value??-Infinity)||a.team.team_name.localeCompare(b.team.team_name,"lt"));
+    table(compare,["Komanda","Vid. optimalus FPTS","Turai","Vid. Coach %","Turai","Vid. Player Δ FPTS","Vid. Player Δ %","Turai"],summaries.map(x=>({selected:x.team.id===t,cells:[x.team.team_name,fmt(x.optimal.value),x.optimal.count+"/"+x.total,pct(x.coach.value),x.coach.count+"/"+x.total,signed(x.playerDelta),deltaPct(x.player.value),x.player.count+"/"+x.total]})));
+    const details=el("details",null,body);el("summary","Pasirinktos komandos visų turų rodikliai",details);
+    table(details,["Turas","Optimal Lineup","Faktas (stand.)","Coach %","Player Δ FPTS","Player Δ %"],selected.map(x=>({cells:[String(x.round),fmt(x.maximum),fmt(x.coachActual),pct(x.coachEfficiency),signed(x.playerDelta),deltaPct(x.playerPerformance)]})));
+  }
   function render(){
     body.replaceChildren();
-    const round=Number(roundSel.value), t=teamSel.value;
+    const t=teamSel.value;
+    if(roundSel.value==="all"){renderAll(t);return;}
+    const round=Number(roundSel.value);
     const row=rows.find(x=>x.round===round&&x.team===t);
     if(!row){el("p","Nėra pasirinkto turo duomenų.",body,"ef-muted");return;}
     if(row.error){el("p",row.error,body,"ef-error");return;}
@@ -560,13 +587,14 @@ let retries=0;
       if(tr.error)throw tr.error;teams=tr.data||[];if(!teams.length)throw Error("Nėra komandų.");
       const draft=await pages(()=>sb.from("fantasy_draft_player_rounds").select("round_no,player_name,full_name,euroleague_team,fpts,played").eq("season","2026-27").order("round_no").order("player_name").order("euroleague_team"));
       rows=model(teams,scores,players,draft);
-      const rounds=[...new Set(rows.map(x=>x.round))].sort((a,b)=>b-a), oldRound=Number(roundSel.value),oldTeam=teamSel.value;
+      const rounds=[...new Set(rows.map(x=>x.round))].sort((a,b)=>b-a), oldSelection=roundSel.value,oldRound=Number(oldSelection),oldTeam=teamSel.value;
       if(!rounds.length)throw Error("Nėra užbaigtų turų nuo 3 turo.");
       teamSel.replaceChildren();roundSel.replaceChildren();
       for(const t of teams){const o=el("option",t.team_name,teamSel);o.value=t.id;}
+      const allOption=el("option","Visi turai · vidurkiai",roundSel);allOption.value="all";
       for(const r of rounds){const o=el("option",r+" turas",roundSel);o.value=String(r);}
       teamSel.value=teams.some(x=>x.id===oldTeam)?oldTeam:(teams.find(x=>x.team_name==="JėzausAšara")||teams[0]).id;
-      roundSel.value=String(oldRound&&oldRound!==latest&&rounds.includes(oldRound)?oldRound:rounds[0]);latest=rounds[0];
+      roundSel.value=oldSelection==="all"?"all":String(oldRound&&oldRound!==latest&&rounds.includes(oldRound)?oldRound:rounds[0]);latest=rounds[0];
       status.textContent=`Supabase · ${teams.length} komandos · ${rounds.length} turų · ${draft.length} patikrintų Draft žaidėjo–turo įrašų · atnaujinta ${new Date().toLocaleTimeString("lt-LT",{hour:"2-digit",minute:"2-digit"})}`;
       render();
     }catch(e){status.textContent="Nepavyko gauti efektyvumo statistikos: "+String(e.message||e);body.replaceChildren();}
