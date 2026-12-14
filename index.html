@@ -931,7 +931,7 @@
 .rpgPrecisionSkip{align-self:start;padding:8px 11px;border:1px solid #827457;border-radius:7px;background:#231c13;color:#f2d7a0;cursor:pointer;font:800 10px Arial,sans-serif}
 .rpgPrecisionSkip:hover:not(:disabled){background:#47341a}.rpgPrecisionSkip:disabled{opacity:.4}
 :is(#farmRpgBattleArena,#rpgBattleArena) .rpgPrecisionDecision{padding:8px}
-</style><link rel='stylesheet' href='assets/progress-analytics.css?v=stats-main-20261214'><style id='archivedRpgNavigation2026'>
+</style><link rel='stylesheet' href='assets/progress-analytics.css?v=all-stats-home-20261214'><style id='archivedRpgNavigation2026'>
 /* Retired subpages are hidden from public navigation; existing content and data are preserved. */
 #journey[data-archived='rpg'],
 #quiz[data-archived='rpg'],
@@ -940,16 +940,12 @@
 #rounds[data-archived='navigation'],
 #funds[data-archived='navigation'],
 #people[data-archived='navigation']{display:none!important}
-</style></head><body><header class='hero'><img src='hero-top.png' alt='Martynas ir Žiedo brolijos nariai – Fantasy lyga 2026/27'></header><div class='wrap'><div class='stats'><div class='card'><small>EREBORO LOBYNAS</small><strong id='fund'>0 €</strong></div><div class='card'><small>ŽIEDO PRAKEIKSMAI · 100+ FPTS</small><strong id='curses'>0</strong></div><div class='card danger'><small>MORDORO ZONA</small><strong>#6 ir #7</strong><span>Sezono pabaigoje kartu prideda sumą, lygią sukauptam fondui.</span></div></div><div class='layout'><nav class='nav' id='nav'><button class='active' data-tab='league'>📊 Statistika</button><button data-tab='club'>⭕ 100+ klubas</button><button data-tab='rules'>📜 Taisyklės</button></nav><main class='main'>
+</style></head><body class='stats-single-page'><header class='hero'><img src='hero-top.png' alt='Martynas ir Žiedo brolijos nariai – Fantasy lyga 2026/27'></header><div class='wrap'><div class='stats'><div class='card'><small>EREBORO LOBYNAS</small><strong id='fund'>0 €</strong></div><div class='card'><small>ŽIEDO PRAKEIKSMAI · 100+ FPTS</small><strong id='curses'>0</strong></div><div class='card danger'><small>MORDORO ZONA</small><strong>#6 ir #7</strong><span>Sezono pabaigoje kartu prideda sumą, lygią sukauptam fondui.</span></div></div><div class='layout'><nav class='stats-home-nav' id='nav' aria-label='Statistikos skyriai'><a href='#leagueStandings'>🏆 Lygos lentelė</a><a href='#progress'>📈 Grafikai ir analizė</a><a href='#club'>⭕ 100+ klubas</a><a href='#rules'>📜 Taisyklės</a></nav><main class='main'>
 <section id='league' class='section active'>
   <header class='stat-home-head'>
     <div class='stat-home-eyebrow'>FANTASY RAMB2026 · 2026/27</div>
     <h3>Statistika</h3>
     <p>Lygos lentelė, kiekvieno turo FPTS, pozicijų kaita, komandų palyginimai ir išsamūs grafikai vienoje vietoje.</p>
-    <div class='stat-home-jumps' aria-label='Statistikos skyriai'>
-      <a href='#leagueStandings'>🏆 Lygos lentelė</a>
-      <a href='#progress'>📈 Grafikai ir analizė</a>
-    </div>
   </header>
   <div id='leagueStandings' class='stat-home-section'>
     <div class='toolbar'><h4>Lygos lentelė</h4><span class='pill'>16 turas</span></div><div class='stat-home-table-scroll'><table><thead><tr><th>#</th><th>Komanda</th><th>Valdytojas</th><th>FPTS</th><th>Δ nuo #1</th><th>100+</th><th>Į fondą</th></tr></thead><tbody id='leaderRows'></tbody></table></div>
@@ -1057,10 +1053,17 @@
 </div>
 <div class='pg-archive'><h4>Dabartinė pozicija</h4><table><thead><tr><th>#</th><th>Komanda</th><th>16 turo FPTS</th><th>Bendri FPTS</th><th title='FPTS, kurių trūksta aplenkti aukščiau esančią komandą'>Δ iki aukštesnės (FPTS)</th><th title='FPTS persvara prieš žemiau esančią komandą'>Δ iki žemesnės (FPTS)</th><th>Pozicijos pokytis</th></tr></thead><tbody id='progressRows'></tbody></table></div>
   </div>
+
+  <div id='club' class='stat-home-section stats-club'>
+    <h4>100+ klubas</h4><p>Už kiekvieną vieno komandos žaidėjo rezultatą ≥100 FPTS komandos valdytojas į fondą perveda 5 €.</p><div id='clubList' class='stats-club-list'></div>
+  </div>
+  <div id='rules' class='stat-home-section stats-rules'>
+    <h4>Taisyklės</h4><div class='rules'><p><b>100+ taisyklė.</b> Kiekvienas komandos žaidėjas, surinkęs 100 ar daugiau FPTS per turą, savo komandos valdytojui kainuoja 5 € į bendrą fondą.</p><p><b>Finalinis prizas.</b> Sezono pabaigoje #6 ir #7 vietose likę lygos dalyviai lygiomis dalimis įneša papildomą sumą, lygią tuo metu sukauptam fondui. Taip fondas padvigubinamas ir visas atitenka lygos nugalėtojui.</p><p>Pavyzdys: jei fonde 100 €, #6 ir #7 įneša po 50 €. Galutinis prizas = 200 €.</p></div>
+  </div>
 </section>
 <section id='rounds' class='section' data-archived='navigation' inert aria-hidden='true'><h3>Turai</h3><p><b>16 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. 100+ FPTS įvykių nebuvo.</p><p><b>15 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. 100+ FPTS įvykių nebuvo.</p><p><b>14 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. 100+ FPTS įvykių nebuvo.</p><p><b>13 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. 100+ FPTS įvykių nebuvo.</p><p><b>12 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. 100+ FPTS įvykių nebuvo.</p><p><b>11 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. Vienas 100+ FPTS įvykis: J. Valančiūnas — 104.00 FPTS (Vytas K. / JėzausAšara), +5 € į fondą.</p><p><b>10 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. Vienas 100+ FPTS įvykis: E. Bryant — 100.50 FPTS (Ignas R. / Šūdas McČyzas), +5 € į fondą.</p><p><b>9 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. 100+ FPTS įvykių nebuvo.</p><p><b>8 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. 100+ FPTS įvykių nebuvo.</p><p><b>7 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. Vienas 100+ FPTS įvykis: Z. LeDay — 100.00 FPTS (Tomas B. / Koksas), +5 € į fondą.</p><p><b>6 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. 100+ FPTS įvykių nebuvo.</p><p><b>5 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. 100+ FPTS įvykių nebuvo.</p><p><b>4 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. 100+ FPTS įvykių nebuvo.</p><p><b>3 turas — pilnas.</b> Gauti visų 7 komandų rezultatai. Vienas 100+ FPTS įvykis: E. Bryant — 113.00 FPTS (Ignas R. / Šūdas McČyzas), +5 € į fondą.</p><p><b>2 turas — pilnas.</b> Vienas 100+ FPTS įvykis: T. Shorts II — 115.50 FPTS (Rokas A. / 3 pro Šalį), +5 € į fondą.</p><p><b>1 turas — pilnas.</b> 100+ FPTS įvykių nebuvo.</p></section>
 <section id='funds' class='section' data-archived='navigation' inert aria-hidden='true'><h3>Fondas</h3><table><thead><tr><th>Valdytojas</th><th>100+ atvejai</th><th>Įnašas</th></tr></thead><tbody id='fundRows'></tbody></table><p id='finalFund'></p></section>
-<section id='club' class='section'><h3>100+ klubas</h3><p>Už kiekvieną vieno komandos žaidėjo rezultatą ≥100 FPTS komandos valdytojas į fondą perveda 5 €.</p><div id='clubList'></div></section>
+
 <section id='journey' class='section journeyV2' data-archived='rpg' inert aria-hidden='true'>
   <div class='journeyIntro journeyV2Intro'>
     <div>
@@ -1799,7 +1802,7 @@
   </div>
 </section>
 <section id='people' class='section' data-archived='navigation' inert aria-hidden='true'><h3>Dalyviai</h3><div class='participants' id='peopleList'></div></section>
-<section id='rules' class='section'><h3>Taisyklės</h3><div class='rules'><p><b>100+ taisyklė.</b> Kiekvienas komandos žaidėjas, surinkęs 100 ar daugiau FPTS per turą, savo komandos valdytojui kainuoja 5 € į bendrą fondą.</p><p><b>Finalinis prizas.</b> Sezono pabaigoje #6 ir #7 vietose likę lygos dalyviai lygiomis dalimis įneša papildomą sumą, lygią tuo metu sukauptam fondui. Taip fondas padvigubinamas ir visas atitenka lygos nugalėtojui.</p><p>Pavyzdys: jei fonde 100 €, #6 ir #7 įneša po 50 €. Galutinis prizas = 200 €.</p></div></section>
+
 </main></div></div><script>
 const currentRound=16;
 const totalRounds=38;
@@ -4860,7 +4863,7 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.quer
     }
   });
 })();
-</script><script src='assets/progress-analytics.js?v=stats-main-20261214' defer></script></body></html>
+</script><script src='assets/progress-analytics.js?v=all-stats-home-20261214' defer></script></body></html>
 <style id="enemyCardsExactGeometry">
 @media(min-width:901px){
   .journeyEnemyStage{align-items:stretch!important}
