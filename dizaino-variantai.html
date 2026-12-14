@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FANTASY RAMB2026 – dizaino variantai</title>
+<meta name="description" content="Trys interaktyvūs FANTASY RAMB2026 statistikos puslapio dizaino variantai. Tik peržiūra.">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;min-height:100vh;background:#070e12;color:#e8e4d7;font:14px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;transition:background .22s,color .22s}
+button,a{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.lab{position:sticky;z-index:200;top:0;background:#101718f8;border-bottom:1px solid #474d49;color:#e9e9dc;box-shadow:0 12px 30px #0005}
+.lab-inner{max-width:1450px;margin:auto;padding:10px clamp(14px,3vw,34px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lab-brand{display:flex;align-items:center;gap:13px;min-width:0}
+.lab-brand b{font:800 13px/1.25 system-ui,Arial,sans-serif;letter-spacing:.03em}
+.lab-brand small{display:block;color:#9daaa8;font-size:10px;letter-spacing:.06em;margin-top:3px}
+.lab-brand .dot{width:26px;height:26px;display:grid;place-items:center;border:1px solid #b68b49;border-radius:8px;color:#e3c88e;font-size:17px}
+.lab-back{font-size:11px;color:#c2d2ce;text-decoration:none;border:1px solid #4d5852;border-radius:7px;padding:8px 10px;white-space:nowrap}
+.themes{display:flex;gap:7px;flex-wrap:wrap}
+.themes button{display:flex;align-items:center;gap:8px;color:#c9d2cf;background:#1a2222;border:1px solid #4b5857;border-radius:9px;padding:9px 12px;font:800 11px/1.3 system-ui,Arial,sans-serif}
+.themes button[aria-pressed="true"]{border-color:#e9bf6b;color:#fff4d9;background:#46331c}
+.themes button:hover{filter:brightness(1.13)}
+.theme-dot{width:13px;height:13px;border-radius:50%;border:1px solid #ffffff50}
+.theme-dot.fantasy{background:linear-gradient(130deg,#9b552c,#efbd67)}
+.theme-dot.broadcast{background:linear-gradient(130deg,#093a8a,#3be8c6)}
+.theme-dot.clean{background:linear-gradient(130deg,#eee9dd,#247364)}
+.previewNote{max-width:1450px;margin:0 auto;padding:10px clamp(14px,3vw,34px) 0;color:#9aaba9;font:11px/1.5 system-ui,Arial,sans-serif}
+.previewNote strong{color:#ebc58c}
+.site{--bg:#081015;--panel:#0d191b;--panel2:#14201f;--border:#5d4a2d;--ink:#f6edda;--soft:#bfbaa9;--muted:#9aa8a6;--accent:#eac16e;--accent2:#8ebcae;--up:#8fdd9e;--down:#f09983;--rowHover:#b8964320;--fancy:Georgia,'Times New Roman',serif;--r:15px;--shadow:0 18px 42px #0005;background:var(--bg);color:var(--ink);max-width:1440px;margin:12px auto 80px;border:1px solid var(--border);border-radius:16px;box-shadow:0 25px 70px #0005;overflow:hidden}
+.site[data-theme="broadcast"]{--bg:#061021;--panel:#0d1b32;--panel2:#101f39;--border:#245b79;--ink:#f2f8ff;--soft:#b1c8df;--muted:#8daac0;--accent:#3ce9c7;--accent2:#56aaff;--up:#4cf3bd;--down:#ff8c8c;--rowHover:#2eb5df1c;--fancy:system-ui,-apple-system,Segoe UI,Arial,sans-serif;--r:6px;--shadow:0 14px 28px #020711aa}
+.site[data-theme="clean"]{--bg:#f4f3ee;--panel:#ffffff;--panel2:#edf2ed;--border:#d4ddd5;--ink:#182621;--soft:#3b4e45;--muted:#698177;--accent:#147b65;--accent2:#4c7898;--up:#16845c;--down:#bb504c;--rowHover:#1c78600b;--fancy:system-ui,-apple-system,Segoe UI,Arial,sans-serif;--r:13px;--shadow:0 14px 40px #4c62501b}
+.site h1,.site h2,.site h3{font-family:var(--fancy);line-height:1.13}
+.site a{color:inherit;text-decoration:none}
+.mast{position:relative;min-height:245px;padding:40px clamp(16px,5vw,58px) 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:22px;overflow:hidden;border-bottom:1px solid var(--border);background:linear-gradient(95deg,#071014e8,#0710145c 67%,#07101488),url("hero-top.png") center 35%/cover}
+.mast>*{position:relative;z-index:1}
+.mast-title{max-width:660px}
+.mast .season{display:inline-flex;align-items:center;gap:8px;font:800 11px system-ui,Arial,sans-serif;letter-spacing:.14em;color:var(--accent);margin-bottom:14px}
+.mast h1{margin:0 0 11px;font-size:clamp(35px,5.6vw,65px);font-weight:800;letter-spacing:-.025em;color:#ffdd97;text-shadow:0 3px 20px #000}
+.mast p{max-width:620px;margin:0;color:#e4d3bb;font-size:13px}
+.mast-right{min-width:160px;padding:15px 20px;background:#0d100fe8;border:1px solid #b590516b;border-radius:var(--r);text-align:right}
+.mast-right small{display:block;color:#d4b989;font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.mast-right strong{font:800 35px var(--fancy);color:#f5d485}
+.mast-right strong span{font-size:16px;color:#ddc997}
+.site[data-theme="broadcast"] .mast{min-height:205px;background:radial-gradient(circle at 85% 40%,#12699f8c,transparent 37%),linear-gradient(125deg,#06112c,#0d3765 54%,#041326)}
+.site[data-theme="broadcast"] .mast:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(110deg,transparent 0 80px,#47f0d414 81px 83px,transparent 84px 140px);pointer-events:none}
+.site[data-theme="broadcast"] .mast h1{color:#f4fbff;text-shadow:none;text-transform:uppercase;font-size:clamp(34px,5.3vw,60px);letter-spacing:-.05em}
+.site[data-theme="broadcast"] .mast p{color:#b8d5ee}
+.site[data-theme="broadcast"] .mast-right{background:#031a31da;border-color:#3acbd0}
+.site[data-theme="broadcast"] .mast-right strong{color:#38ebca}
+.site[data-theme="broadcast"] .mast-right small{color:#a7dce5}
+.site[data-theme="clean"] .mast{min-height:185px;background:linear-gradient(105deg,#fafcf9,#e5f1e9);border-bottom-color:#b9cbbd}
+.site[data-theme="clean"] .mast h1{color:#183e31;text-shadow:none;letter-spacing:-.055em;font-size:clamp(33px,4.7vw,53px)}
+.site[data-theme="clean"] .mast p{color:#4b6a5a}
+.site[data-theme="clean"] .mast-right{background:#fff;border-color:#cedfd3}
+.site[data-theme="clean"] .mast-right strong{color:#176c57}
+.site[data-theme="clean"] .mast-right small{color:#687c72}
+.jump{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:9px clamp(12px,4vw,48px);background:var(--panel);border-bottom:1px solid var(--border)}
+.jump a{display:inline-block;padding:10px 13px;border-radius:8px;color:var(--soft);font-size:12px;font-weight:800}
+.jump a:hover,.jump a:focus-visible{background:var(--panel2);color:var(--accent);outline:1px solid var(--border)}
+.site[data-theme="broadcast"] .jump a{border-radius:4px;text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+.site[data-theme="clean"] .jump{background:#fff}
+.inner{padding:24px clamp(12px,4vw,48px) 45px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 26px}
+.kpi{min-width:0;padding:16px 18px;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow)}
+.kpi small{display:block;color:var(--muted);font:800 10px/1.35 system-ui,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.kpi strong{display:block;font:800 clamp(20px,2.4vw,31px)/1.35 var(--fancy);color:var(--accent);margin-top:5px;overflow-wrap:anywhere}
+.kpi em{display:block;font-style:normal;color:var(--muted);font-size:11px;margin-top:4px}
+.site[data-theme="broadcast"] .kpi{border-left:3px solid var(--accent)}
+.site[data-theme="clean"] .kpi{box-shadow:0 7px 25px #4868560a}
+.section{scroll-margin-top:100px;margin:0 0 28px}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.sectionHead h2{margin:0;font-size:clamp(20px,2.8vw,29px);color:var(--ink)}
+.sectionHead p{color:var(--muted);font-size:11px;margin:5px 0 0}
+.pill{display:inline-flex;align-items:center;padding:6px 11px;border:1px solid var(--border);border-radius:99px;background:var(--panel2);color:var(--accent);font:800 11px system-ui,Arial,sans-serif}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.scroll{overflow:auto;scrollbar-color:var(--border) var(--panel)}
+.dataTable{width:100%;min-width:710px;border-collapse:collapse;font:12px/1.4 system-ui,Arial,sans-serif;white-space:nowrap}
+.dataTable th{padding:13px 15px;text-align:right;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800;border-bottom:1px solid var(--border);background:var(--panel2)}
+.dataTable th:first-child,.dataTable th:nth-child(2),.dataTable td:first-child,.dataTable td:nth-child(2){text-align:left}
+.dataTable td{padding:13px 15px;border-bottom:1px solid var(--border);text-align:right;color:var(--soft)}
+.dataTable tbody tr:last-child td{border-bottom:0}
+.dataTable tbody tr:hover{background:var(--rowHover)}
+.dataTable tbody tr:first-child{background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.dataTable .pos{color:var(--accent);font-weight:900;font-size:15px}
+.team{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.emblem{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--panel2);border:1px solid var(--border);font-size:14px}
+.team b{font-size:12px}
+.team small{display:block;color:var(--muted);font-size:10px}
+.dataTable .total{color:var(--ink);font-weight:900;font-variant-numeric:tabular-nums}
+.positive{color:var(--up)!important;font-weight:800}
+.negative{color:var(--down)!important;font-weight:800}
+.equal{color:var(--muted)!important}
+.site[data-theme="broadcast"] .dataTable .pos{font-family:var(--fancy)}
+.site[data-theme="broadcast"] .dataTable tbody tr:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+.site[data-theme="clean"] .emblem{border-radius:50%}
+.metrics{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.metrics button{padding:8px 11px;border:1px solid var(--border);border-radius:7px;color:var(--soft);background:var(--panel2);font-weight:800;font-size:11px}
+.metrics button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.controls{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.controls strong{font-size:11px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border-radius:20px;border:1px solid var(--border);background:var(--panel2);color:var(--ink);font-size:10px;font-weight:800;max-width:170px}
+.chips button[aria-pressed="false"]{opacity:.42}
+.chips i{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--team-color)}
+.chartFrame{overflow-x:auto;width:100%;scrollbar-color:var(--border) var(--panel)}
+#chart{display:block;width:100%;min-width:700px;height:auto;min-height:295px}
+.chart-note{padding:10px 14px;border-top:1px solid var(--border);color:var(--muted);font-size:11px;min-height:42px}
+.chart-note b{color:var(--accent)}
+.clubgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.clubItem{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:17px}
+.clubItem .round{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.clubItem strong{display:block;margin:7px 0 3px;font:800 22px var(--fancy);color:var(--accent)}
+.clubItem b{font-size:13px}
+.clubItem p{font-size:11px;color:var(--muted);margin:7px 0 0}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rule{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.rule strong{font-size:13px;color:var(--accent)}
+.rule p{color:var(--soft);font-size:12px;margin:6px 0 0}
+.sitefoot{padding:14px 20px;border-top:1px solid var(--border);background:var(--panel);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px}
+@media(min-width:1090px){.site[data-theme="broadcast"] .kpis{grid-template-columns:1.3fr 1fr 1fr 1fr}.site[data-theme="broadcast"] .kpi:first-child{background:linear-gradient(100deg,#123b55,#062531)}}
+@media(max-width:850px){.mast{padding:24px 18px;min-height:210px}.mast-right{padding:12px 14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.clubgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.lab-inner{padding:9px 12px}.lab-brand b{font-size:12px}.themes{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.themes button{padding:9px 4px;font-size:10px;justify-content:center;gap:4px}.lab-back{margin-left:auto}.mast{display:block;min-height:225px;padding:24px 15px 16px}.mast p{font-size:11px}.mast-right{display:inline-block;margin-top:17px;text-align:left;min-width:0}.mast-right strong{font-size:25px}.mast-right small{font-size:9px}.jump{overflow:auto;flex-wrap:nowrap;padding:6px 10px}.jump a{white-space:nowrap;padding:9px}.inner{padding:14px 10px 24px}.kpis{gap:7px;margin-bottom:22px}.kpi{padding:12px 11px}.kpi strong{font-size:21px}.clubgrid,.rules{grid-template-columns:1fr}.sectionHead h2{font-size:21px}.controls{padding:10px}.dataTable{min-width:660px}#chart{min-width:660px}.clubItem strong{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="lab">
+  <div class="lab-inner">
+    <div class="lab-brand"><span class="dot">✦</span><div><b>FANTASY RAMB2026 · DIZAINO LABORATORIJA</b><small>3 vizualūs variantai · pagrindinis puslapis</small></div></div>
+    <a class="lab-back" href="index.html">Grįžti į veikiančią svetainę</a>
+    <div class="themes" aria-label="Pasirink dizaino variantą">
+      <button type="button" class="themeButton" data-theme="fantasy" aria-pressed="true"><i class="theme-dot fantasy"></i> A · Fantasy</button>
+      <button type="button" class="themeButton" data-theme="broadcast" aria-pressed="false"><i class="theme-dot broadcast"></i> B · Sport</button>
+      <button type="button" class="themeButton" data-theme="clean" aria-pressed="false"><i class="theme-dot clean"></i> C · Clean</button>
+    </div>
+  </div>
+</div>
+<div class="previewNote"><strong>Tik peržiūra:</strong> visi 1–16 turų FPTS ir komandų rezultatai paimti iš lygos istorijos. Čia pakeistas tik dizainas; tikro tinklapio grafikai ir duomenys neliečiami.</div>
+<div class="site" id="site" data-theme="fantasy">
+  <header class="mast">
+    <div class="mast-title">
+      <div class="season">✦ ŽIEDO BROLIJA <span aria-hidden="true">/</span> EUROLEAGUE 2026/27</div>
+      <h1>Lyga gyva skaičiais.</h1>
+      <p>Visa mūsų Fantasy EuroLeague sezono istorija vienoje vietoje — reitingai, turų taškai, kilimai, nuosmukiai ir 100+ legendos.</p>
+    </div>
+    <div class="mast-right"><small>Dabar žaidžiamas</small><strong>16 <span>/ 38</span></strong><small>turas</small></div>
+  </header>
+  <nav class="jump" aria-label="Pagrindinio puslapio skyriai">
+    <a href="#standings">🏆 Lentelė</a><a href="#analytics">📈 Grafikai</a><a href="#club">⭕ 100+ klubas</a><a href="#rules">📜 Taisyklės</a>
+  </nav>
+  <div class="inner">
+    <div class="kpis">
+      <div class="kpi"><small>Šiuo metu pirmauja</small><strong id="leaderKpi">—</strong><em id="leaderScore">—</em></div>
+      <div class="kpi"><small>Bendras fondas</small><strong>25 €</strong><em>5 rekordai po 5 €</em></div>
+      <div class="kpi"><small>Komandos</small><strong>7</strong><em>Visa Žiedo brolija</em></div>
+      <div class="kpi"><small>Lyderio persvara</small><strong id="leadGap">—</strong><em>Prieš antrą vietą</em></div>
+    </div>
+    <section class="section" id="standings">
+      <div class="sectionHead"><div><h2>🏆 Lygos lentelė</h2><p>Dabartinės pozicijos po 16 turo</p></div><span class="pill">T16 · oficialūs FPTS</span></div>
+      <div class="panel scroll">
+        <table class="dataTable">
+          <thead><tr><th>#</th><th>Komanda</th><th>16 turo FPTS</th><th>Bendri FPTS</th><th>Iki aukštesnės</th><th>Prieš žemesnę</th></tr></thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section" id="analytics">
+      <div class="sectionHead"><div><h2>📈 Progresas per turus</h2><p>Pasirink rodiklį ir komandas — grafikas pasikeis iškart.</p></div><span class="pill">1–16 turai</span></div>
+      <div class="panel">
+        <div class="controls">
+          <div class="metrics" role="group" aria-label="Grafiko rodiklis"><button class="metricButton" data-metric="position" aria-pressed="true">Pozicijos</button><button class="metricButton" data-metric="total" aria-pressed="false">Bendri FPTS</button><button class="metricButton" data-metric="round" aria-pressed="false">Turo FPTS</button></div>
+          <strong>Rodomas kiekvienas turas</strong>
+        </div>
+        <div class="controls"><div class="chips" id="teamFilters"></div><div class="metrics"><button id="allTeams" type="button">Visi</button><button id="noTeams" type="button">Nė vieno</button></div></div>
+        <div class="chartFrame"><svg id="chart" role="img" aria-label="Komandų rezultatų grafikas" viewBox="0 0 920 320"></svg></div>
+        <div class="chart-note" id="chartNote">Užvesk ant grafiko taško, kad pamatytum tikslų rezultatą.</div>
+      </div>
+    </section>
+    <section class="section" id="club">
+      <div class="sectionHead"><div><h2>⭕ 100+ klubas</h2><p>Legendiniai individualūs rezultatai ir +5 € į fondą.</p></div><span class="pill">5 įvykiai</span></div>
+      <div class="clubgrid">
+        <div class="clubItem"><span class="round">2 turas · 3 pro Šalį</span><strong>115,50 FPTS</strong><b>T. Shorts II</b><p>Rokas A. · +5 € į fondą</p></div>
+        <div class="clubItem"><span class="round">3 turas · Šūdas McČyzas</span><strong>113,00 FPTS</strong><b>E. Bryant</b><p>Ignas R. · +5 € į fondą</p></div>
+        <div class="clubItem"><span class="round">7 turas · Koksas</span><strong>100,00 FPTS</strong><b>Z. LeDay</b><p>Tomas B. · +5 € į fondą</p></div>
+        <div class="clubItem"><span class="round">10 turas · Šūdas McČyzas</span><strong>100,50 FPTS</strong><b>E. Bryant</b><p>Ignas R. · +5 € į fondą</p></div>
+        <div class="clubItem"><span class="round">11 turas · JėzausAšara</span><strong>104,00 FPTS</strong><b>J. Valančiūnas</b><p>Vytas K. · +5 € į fondą</p></div>
+      </div>
+    </section>
+    <section class="section" id="rules">
+      <div class="sectionHead"><div><h2>📜 Lygos taisyklės</h2><p>Taisyklės suprantamai ir vienoje vietoje.</p></div></div>
+      <div class="rules">
+        <div class="rule"><strong>100+ taisyklė</strong><p>Už kiekvieną vieno žaidėjo ≥100 FPTS rezultatą komandos valdytojas perveda 5 € į bendrą fondą.</p></div>
+        <div class="rule"><strong>Finalinis prizas</strong><p>Sezono pabaigoje 6 ir 7 vietose likę žaidėjai lygiomis dalimis prideda sumą, lygią sukauptam fondui. Visa suma atitenka nugalėtojui.</p></div>
+      </div>
+    </section>
+  </div>
+  <footer class="sitefoot"><span>FANTASY RAMB2026 · dizaino peržiūra</span><span id="themeCaption">A · Tamsus fantasy / aukso akcentai</span></footer>
+</div>
+<script>
+(function(){
+"use strict";
+const teams=[
+{slug:"martynas",name:"BC Tritaškis",owner:"Martynas M.",sign:"🏀",color:"#e6b866",scores:[146,155,175.75,160.75,169.75,201,231,114,197.5,161.25,157.5,197.75,218.5,119.75,168.25,172.75]},
+{slug:"domantas",name:"Duok Dėdei Vieną",owner:"Domantas M.",sign:"👑",color:"#5bd3be",scores:[146.75,166,126.25,192,184.75,159.5,188.5,169.75,217,239.25,103.75,166.5,139,144,208.5,188.25]},
+{slug:"ignas",name:"Šūdas McČyzas",owner:"Ignas R.",sign:"⚡",color:"#a0abfb",scores:[116.5,204.5,190.75,127,154.25,159.75,187,190.25,109.5,224.75,158.5,186,129.75,153.5,189.25,169.75]},
+{slug:"rokas",name:"3 pro Šalį",owner:"Rokas A.",sign:"🎯",color:"#ef9395",scores:[183.25,220.75,161.25,96.25,141.75,134.25,200.5,132.5,145.75,169.25,221.25,147.75,209.5,151.5,178.5,149.5]},
+{slug:"vytas",name:"JėzausAšara",owner:"Vytas K.",sign:"🛡️",color:"#87c7f5",scores:[185.75,152.25,93.25,186.5,161.5,135.75,149.25,132,140,137.5,221.75,161,110.25,132.25,165.75,131.5]},
+{slug:"tomas",name:"Koksas",owner:"Tomas B.",sign:"🔱",color:"#d4a4ef",scores:[181.5,141.75,160,143,147.75,77.5,221.75,181.25,110,150.75,102.75,133.75,140.75,121.5,147.75,144.25]},
+{slug:"rycis",name:"Nerytas",owner:"Ryčis",sign:"🌒",color:"#b2bd77",scores:[154.75,142.5,132,140.5,137.5,167.25,119.5,124,114.25,167.5,159.75,132.25,125,110.5,107,162.5]}
+];
+let metric="position";let selected=new Set(teams.map(t=>t.slug));
+const el=id=>document.getElementById(id);
+const fmt=n=>Number(n).toFixed(2).replace(".",",");
+const sum=a=>a.reduce((x,y)=>x+y,0);
+teams.forEach(t=>{t.total=Number(sum(t.scores).toFixed(2));t.history=t.scores.map((v,i)=>Number(sum(t.scores.slice(0,i+1)).toFixed(2)))});
+const ordered=[...teams].sort((a,b)=>b.total-a.total);
+const tbody=el("leaderboardBody");
+ordered.forEach((t,i)=>{
+ const up=i?(t.total-ordered[i-1].total):null;
+ const down=i<ordered.length-1?t.total-ordered[i+1].total:null;
+ const tr=document.createElement("tr");
+ tr.innerHTML='<td class="pos">'+(i+1)+'</td>'+
+  '<td><div class="team"><span class="emblem">'+t.sign+'</span><span><b>'+t.name+'</b><small>'+t.owner+'</small></span></div></td>'+
+  '<td>'+fmt(t.scores[15])+'</td><td class="total">'+fmt(t.total)+'</td>'+
+  '<td class="'+(up==null?'equal':'negative')+'">'+(up==null?'—':fmt(up))+'</td>'+
+  '<td class="'+(down==null?'equal':'positive')+'">'+(down==null?'—':'+'+fmt(down))+'</td>';
+ tbody.appendChild(tr);
+});
+el("leaderKpi").textContent=ordered[0].name;
+el("leaderScore").textContent=fmt(ordered[0].total)+" bendrų FPTS";
+el("leadGap").textContent="+"+fmt(ordered[0].total-ordered[1].total);
+const captions={fantasy:"A · Fantasy / tamsus auksas",broadcast:"B · Sporto transliacija / neonas",clean:"C · Clean / šviesi analitika"};
+document.querySelectorAll(".themeButton").forEach(button=>button.addEventListener("click",()=>{
+ const theme=button.dataset.theme;
+ el("site").dataset.theme=theme;
+ document.querySelectorAll(".themeButton").forEach(b=>b.setAttribute("aria-pressed",b===button?"true":"false"));
+ el("themeCaption").textContent=captions[theme];
+}));
+const chips=el("teamFilters");
+teams.forEach(t=>{
+ const b=document.createElement("button");b.type="button";b.dataset.team=t.slug;b.setAttribute("aria-pressed","true");
+ b.innerHTML='<i style="--team-color:'+t.color+'"></i>'+t.name;
+ b.addEventListener("click",()=>{if(selected.has(t.slug))selected.delete(t.slug);else selected.add(t.slug);updateFilterState();draw()});
+ chips.appendChild(b);
+});
+function updateFilterState(){
+ chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",selected.has(b.dataset.team)?"true":"false"));
+}
+el("allTeams").addEventListener("click",()=>{selected=new Set(teams.map(t=>t.slug));updateFilterState();draw()});
+el("noTeams").addEventListener("click",()=>{selected.clear();updateFilterState();draw()});
+document.querySelectorAll(".metricButton").forEach(b=>b.addEventListener("click",()=>{
+ metric=b.dataset.metric;
+ document.querySelectorAll(".metricButton").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+ draw();
+}));
+const ns="http://www.w3.org/2000/svg";
+function svg(tag,attrs,parent,text){
+ const n=document.createElementNS(ns,tag);
+ Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,String(v)));
+ if(text!=null)n.textContent=String(text);
+ (parent||el("chart")).appendChild(n);return n;
+}
+function draw(){
+ const node=el("chart");node.replaceChildren();
+ const width=920,height=320,x0=53,x1=892,y0=28,y1=272;
+ const active=teams.filter(t=>selected.has(t.slug));
+ const points=t=>t.scores.map((v,i)=>metric==="total"?t.history[i]:metric==="round"?v:1+teams.filter(other=>other.history[i]>t.history[i]).length);
+ const vals=active.flatMap(points);
+ let min=metric==="position"?1:vals.length?Math.min(...vals):0;
+ let max=metric==="position"?7:vals.length?Math.max(...vals):100;
+ if(metric!=="position"){
+  const pad=Math.max(2,(max-min)*.12);min=Math.floor((min-pad)/10)*10;max=Math.ceil((max+pad)/10)*10;
+ }
+ if(max===min)max=min+1;
+ const px=i=>x0+(x1-x0)*i/15;
+ const py=v=>metric==="position"?y0+(v-1)*(y1-y0)/6:y0+(max-v)*(y1-y0)/(max-min);
+ const gridColor=el("site").dataset.theme==="clean"?"#cbd7d1":"#395351";
+ const ink=el("site").dataset.theme==="clean"?"#556e62":"#9db9b4";
+ svg("title",{},node,"Fantasy komandų "+(metric==="position"?"pozicijų":metric==="round"?"turo FPTS":"bendrų FPTS")+" kitimas per 16 turų");
+ for(let j=0;j<=6;j++){
+  const value=metric==="position"?j+1:min+(max-min)*(1-j/6);
+  const y=metric==="position"?py(value):y0+(y1-y0)*j/6;
+  svg("line",{x1:x0,y1:y,x2:x1,y2:y,stroke:gridColor,"stroke-dasharray":j===0?"0":"3 6","stroke-opacity":".65"},node);
+  svg("text",{x:x0-8,y:y+4,"text-anchor":"end",fill:ink,"font-size":"10","font-family":"Arial"},node,metric==="position"?String(value):Math.round(value));
+ }
+ for(let i=0;i<16;i++){
+  svg("line",{x1:px(i),y1:y0,x2:px(i),y2:y1,stroke:gridColor,"stroke-opacity":".18"},node);
+  svg("text",{x:px(i),y:296,"text-anchor":"middle",fill:ink,"font-size":"10","font-family":"Arial"},node,String(i+1));
+ }
+ svg("text",{x:x0,y:15,fill:ink,"font-size":"10","font-family":"Arial","font-weight":"bold"},node,metric==="position"?"VIETA (1 VIRŠUJE)":"FPTS");
+ svg("text",{x:474,y:315,"text-anchor":"middle",fill:ink,"font-size":"10","font-family":"Arial","font-weight":"bold"},node,"TURAI");
+ active.forEach(t=>{
+  const arr=points(t),coords=arr.map((v,i)=>px(i)+","+py(v).toFixed(2)).join(" ");
+  svg("polyline",{points:coords,fill:"none",stroke:t.color,"stroke-width":3,"stroke-linejoin":"round","stroke-linecap":"round"},node);
+  arr.forEach((v,i)=>{
+   const dot=svg("circle",{cx:px(i),cy:py(v),r:5,fill:t.color,stroke:el("site").dataset.theme==="clean"?"#fff":"#06101a","stroke-width":1.5,tabindex:0,role:"button","aria-label":t.name+" "+(i+1)+" turas "+v},node);
+   const detail=t.name+" · "+(i+1)+" turas · "+(metric==="position"?"vieta "+v:fmt(v)+" FPTS");
+   svg("title",{},dot,detail);
+   dot.addEventListener("mouseenter",()=>{el("chartNote").innerHTML="<b>"+t.name+"</b> · "+(i+1)+" turas · "+(metric==="position"?"Vieta #"+v:fmt(v)+" FPTS")});
+   dot.addEventListener("focus",()=>{el("chartNote").textContent=detail});
+   dot.addEventListener("click",()=>{el("chartNote").textContent=detail});
+  });
+ });
+ if(!active.length)el("chartNote").textContent="Pasirink bent vieną komandą.";
+ else el("chartNote").textContent="Grafikas: "+(metric==="position"?"pozicijos (1 vieta viršuje)":metric==="round"?"atskiro turo FPTS":"sukaupti FPTS")+" · "+active.length+" komandos. Užvesk ant taško arba paspausk jį.";
+}
+draw();
+})();
+</script>
+</body>
+</html>
