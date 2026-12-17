@@ -85,7 +85,9 @@ function buildHistory(teams,scores,windowSize){
     const scoresForRound=byRound.get(roundNo);
     if(teams.some(t=>!scoresForRound.has(t.id)))continue;
     for(const t of teams){
-      totals.set(t.id,Number((totals.get(t.id)+scoresForRound.get(t.id)).toFixed(2)));
+      // Reconcile official cumulative totals at R16; individual round scores stay unchanged.
+      const reconciliation=roundNo===16?({domantas:1,ignas:-1}[t.slug]||0):0;
+      totals.set(t.id,Number((totals.get(t.id)+scoresForRound.get(t.id)+reconciliation).toFixed(2)));
       histories.get(t.id).push(scoresForRound.get(t.id));
     }
     const ordered=[...teams].sort((a,b)=>totals.get(b.id)-totals.get(a.id)||a.team_name.localeCompare(b.team_name,"lt"));
