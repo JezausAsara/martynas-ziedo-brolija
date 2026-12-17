@@ -182,22 +182,22 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffc482;outline-offset:3p
  </div></div>
 </header>
 <section class="snap wrap" aria-label="Sezono suvestinė"><div class="snap-grid">
- <div class="snap-item"><small>Užbaigti turai</small><strong class="accent"><span id="completedRounds">16</span> <em>/ 38</em></strong><p>Sezonas įsibėgėja</p></div>
+ <div class="snap-item"><small>Užbaigti turai</small><strong class="accent"><span id="completedRounds">17</span> <em>/ 38</em></strong><p>Sezonas įsibėgėja</p></div>
  <div class="snap-item"><small>Lyderio persvara</small><strong class="good" id="leadGap">+6,75</strong><p>FPTS prieš 2 vietą</p></div>
  <div class="snap-item"><small>100+ rekordai</small><strong id="recordCount">5</strong><p>Individualūs pasirodymai</p></div>
  <div class="snap-item"><small>Ereboro lobynas</small><strong class="accent"><span id="fundTotal">25</span> <em>€</em></strong><p>Sukauptas lygos fondas</p></div>
 </div></section>
 <main class="content wrap">
  <section id="performance" class="section">
-   <div class="section-top"><div><div class="section-label">01 / PERFORMANCE CHART</div><h2>Sezono progresas</h2><p class="section-sub">Pozicijų kaita, bendri FPTS ir atskirų turų rezultatai. Pasirink turą – matysi visų septynių komandų rodiklius.</p></div><span class="section-corner">DUOMENYS: TURAI 1–<span id="statsRoundCount">16</span></span></div>
+   <div class="section-top"><div><div class="section-label">01 / PERFORMANCE CHART</div><h2>Sezono progresas</h2><p class="section-sub">Pozicijų kaita, bendri FPTS ir atskirų turų rezultatai. Pasirink turą – matysi visų septynių komandų rodiklius.</p></div><span class="section-corner">DUOMENYS: TURAI 1–<span id="statsRoundCount">17</span></span></div>
    <div class="performance-board">
-    <div class="chart-toolbar"><div class="metric-switch" role="group" aria-label="Grafiko rodiklis"><button type="button" class="metric" data-mode="rank" aria-pressed="true">Pozicijų kaita</button><button type="button" class="metric" data-mode="total" aria-pressed="false">Bendri FPTS</button><button type="button" class="metric" data-mode="round" aria-pressed="false">Turo FPTS</button></div><span class="range-caption"><span></span> VISI <span id="chartRoundCount">16</span> TURŲ</span></div>
+    <div class="chart-toolbar"><div class="metric-switch" role="group" aria-label="Grafiko rodiklis"><button type="button" class="metric" data-mode="rank" aria-pressed="true">Pozicijų kaita</button><button type="button" class="metric" data-mode="total" aria-pressed="false">Bendri FPTS</button><button type="button" class="metric" data-mode="round" aria-pressed="false">Turo FPTS</button></div><span class="range-caption"><span></span> VISI <span id="chartRoundCount">17</span> TURŲ</span></div>
     <div class="chart-filters" id="filters" aria-label="Pasirinkti komandas"></div>
     <div class="chart-body"><div class="chart-scroll"><svg class="chart-svg" id="chart" viewBox="0 0 900 365" role="img" aria-label="Septynių Fantasy komandų pozicijų grafikas"></svg></div><aside class="chart-side" id="chartDetail" aria-live="polite"></aside></div>
     <div class="chart-footer"><span><b>G2 NEON PERFORMANCE</b> · subtilus švytėjimas · pastovios komandų spalvos</span><span>Užvesk arba spausk ant turo · <b>visos 7 komandos</b></span></div>
    </div>
  </section>
- <section class="section" id="teams"><div class="section-top"><div><div class="section-label">02 / LEAGUE STANDINGS</div><h2>Komandų rikiuotė</h2><p class="section-sub">C2-B kortelės – ryškiausias paskutinio turo rezultatas, bendri FPTS ir pozicijos pokytis.</p></div><span class="section-corner">7 KOMANDOS · T<span id="cardsRoundCount">16</span></span></div><div class="cards" id="teamCards"></div></section>
+ <section class="section" id="teams"><div class="section-top"><div><div class="section-label">02 / LEAGUE STANDINGS</div><h2>Komandų rikiuotė</h2><p class="section-sub">C2-B kortelės – ryškiausias paskutinio turo rezultatas, bendri FPTS ir pozicijos pokytis.</p></div><span class="section-corner">7 KOMANDOS · T<span id="cardsRoundCount">17</span></span></div><div class="cards" id="teamCards"></div></section>
  <section class="section active" id="progress">
   <div class="section-top"><div><div class="section-label">04 / DEEP ANALYTICS</div><h2>Išsami statistika</h2><p class="section-sub">Visi pažangūs lygos rodikliai, filtrai, laiko intervalai, komandų palyginimai ir duomenų eksportas.</p></div><span class="section-corner">SUPABASE · VISI UŽBAIGTI TURAI</span></div>
   <div id='progressAnalytics' class='pg-root'>
@@ -314,11 +314,13 @@ window.rpgSupabase=window.supabase?.createClient("https://rfcvpwkologzvbsfggiz.s
 </script>
 <script>
 'use strict';
-const entries={"domantas":{"team":"Duok Dėdei Vieną","owner":"Domantas M.","scores":[146.75,166,126.25,192,184.75,159.5,188.5,169.75,217,239.25,103.75,166.5,139,144,208.5,188.25],"color":"#4ec9f4"},"ignas":{"team":"Šūdas McČyzas","owner":"Ignas R.","scores":[116.5,204.5,190.75,127,154.25,159.75,187,190.25,109.5,224.75,158.5,186,129.75,153.5,189.25,169.75],"color":"#b3a5ff"},"martynas":{"team":"BC Tritaškis","owner":"Martynas M.","scores":[146,155,175.75,160.75,169.75,201,231,114,197.5,161.25,157.5,197.75,218.5,119.75,168.25,172.75],"color":"#ff8a24"},"rokas":{"team":"3 pro Šalį","owner":"Rokas A.","scores":[183.25,220.75,161.25,96.25,141.75,134.25,200.5,132.5,145.75,169.25,221.25,147.75,209.5,151.5,178.5,149.5],"color":"#f6b855"},"rycis":{"team":"Nerytas","owner":"Ryčis","scores":[154.75,142.5,132,140.5,137.5,167.25,119.5,124,114.25,167.5,159.75,132.25,125,110.5,107,162.5],"color":"#f2777a"},"tomas":{"team":"Koksas","owner":"Tomas B.","scores":[181.5,141.75,160,143,147.75,77.5,221.75,181.25,110,150.75,102.75,133.75,140.75,121.5,147.75,144.25],"color":"#e792c9"},"vytas":{"team":"JėzausAšara","owner":"Vytas K.","scores":[185.75,152.25,93.25,186.5,161.5,135.75,149.25,132,140,137.5,221.75,161,110.25,132.25,165.75,131.5],"color":"#72d7a2"}};
+const entries={"domantas":{"team":"Duok Dėdei Vieną","owner":"Domantas M.","scores":[146.75,166,126.25,192,184.75,159.5,188.5,169.75,217,239.25,103.75,166.5,139,144,208.5,188.25,186.75],"color":"#4ec9f4"},"ignas":{"team":"Šūdas McČyzas","owner":"Ignas R.","scores":[116.5,204.5,190.75,127,154.25,159.75,187,190.25,109.5,224.75,158.5,186,129.75,153.5,189.25,169.75,136.25],"color":"#b3a5ff"},"martynas":{"team":"BC Tritaškis","owner":"Martynas M.","scores":[146,155,175.75,160.75,169.75,201,231,114,197.5,161.25,157.5,197.75,218.5,119.75,168.25,172.75,181.5],"color":"#ff8a24"},"rokas":{"team":"3 pro Šalį","owner":"Rokas A.","scores":[183.25,220.75,161.25,96.25,141.75,134.25,200.5,132.5,145.75,169.25,221.25,147.75,209.5,151.5,178.5,149.5,167.25],"color":"#f6b855"},"rycis":{"team":"Nerytas","owner":"Ryčis","scores":[154.75,142.5,132,140.5,137.5,167.25,119.5,124,114.25,167.5,159.75,132.25,125,110.5,107,162.5,111],"color":"#f2777a"},"tomas":{"team":"Koksas","owner":"Tomas B.","scores":[181.5,141.75,160,143,147.75,77.5,221.75,181.25,110,150.75,102.75,133.75,140.75,121.5,147.75,144.25,97],"color":"#e792c9"},"vytas":{"team":"JėzausAšara","owner":"Vytas K.","scores":[185.75,152.25,93.25,186.5,161.5,135.75,149.25,132,140,137.5,221.75,161,110.25,132.25,165.75,131.5,183.5],"color":"#72d7a2"}};
+// BasketNews official cumulative reconciliation confirmed by R17 standings; no changes to past round scores.
+const officialTotalAdjustment=(slug,round)=>round>=16?({domantas:1,ignas:-1}[slug]||0):0;
 const teams=Object.entries(entries).map(([id,t])=>({id,name:t.team,owner:t.owner,scores:t.scores,color:t.color,total:0,history:[],ranks:[]}));
-let TOTAL_ROUNDS=16;
+let TOTAL_ROUNDS=17;
 const money=n=>new Intl.NumberFormat('lt-LT',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
-for(const t of teams){let sum=0;t.scores.forEach(v=>{sum+=v;t.history.push(Math.round(sum*100)/100)});t.total=t.history.at(-1)}
+for(const t of teams){let sum=0;t.scores.forEach((v,i)=>{sum+=v;t.history.push(Math.round((sum+officialTotalAdjustment(t.id,i+1))*100)/100)});t.total=t.history.at(-1)}
 for(let r=0;r<TOTAL_ROUNDS;r++){const sorted=[...teams].sort((a,b)=>b.history[r]-a.history[r]);sorted.forEach((t,i)=>{t.ranks[r]=i+1})}
 const order=[...teams].sort((a,b)=>b.total-a.total);
 const lead=order[0],runner=order[1];
@@ -344,7 +346,7 @@ const avg=teams.reduce((s,t)=>s+t.scores.at(-1),0)/teams.length;
 const biggestJump=[...teams].sort((a,b)=>changes[b.id]-changes[a.id])[0];
 const high=document.getElementById('highlightCards');
 for(const h of [
- {icon:iconAward,k:'GERIAUSIAS 16 TURO REZULTATAS',v:money(bestRound.scores.at(-1))+' FPTS',d:bestRound.name},
+ {icon:iconAward,k:'GERIAUSIAS 17 TURO REZULTATAS',v:money(bestRound.scores.at(-1))+' FPTS',d:bestRound.name},
  {icon:iconTrend,k:'VISŲ KOMANDŲ TURO VIDURKIS',v:money(avg)+' FPTS',d:'Septynių komandų vidurkis'},
  {icon:iconSpark,k:'POZICIJOS POKYTIS',v:changes[biggestJump.id]>0?'↑ +'+changes[biggestJump.id]:'—',d:changes[biggestJump.id]>0?biggestJump.name+' pagerino poziciją':'Komandų vietos nesikeitė'}
 ]){const d=document.createElement('div');d.className='highlight';d.innerHTML=`<div class="top">${h.icon}<span>${h.k}</span></div><strong>${h.v}</strong><p>${h.d}</p>`;high.appendChild(d)}
@@ -366,12 +368,12 @@ function renderChart(){const root=document.getElementById('chart');root.replaceC
  const py=v=>mode==='rank'?top+(v-1)*(bottom-top)/6:top+(max-v)*(bottom-top)/(max-min);
  const defs=svgEl(root,'defs',{});const filter=svgEl(defs,'filter',{id:'lineGlow',x:'-20%',y:'-50%',width:'140%',height:'200%'});svgEl(filter,'feGaussianBlur',{stdDeviation:'3.5'});
  for(let j=0;j<=6;j++){const v=mode==='rank'?j+1:max-(max-min)*j/6;const y=mode==='rank'?py(v):top+(bottom-top)*j/6;svgEl(root,'line',{x1:left,y1:y,x2:right,y2:y,stroke:'#343e45','stroke-width':1,'stroke-dasharray':j?'4 6':'0',opacity:'.85'});svgEl(root,'text',{x:left-12,y:y+4,'text-anchor':'end',fill:'#8e9aa4','font-size':'11','font-family':'Inter,Arial'},mode==='rank'?String(v):String(Math.round(v)))}
- for(let i=0;i<TOTAL_ROUNDS;i++){const x=px(i);if(i===0||i===TOTAL_ROUNDS-1||i%Math.max(1,Math.ceil(TOTAL_ROUNDS/8))===0)svgEl(root,'text',{x,y:337,'text-anchor':'middle',fill:i===selectedRound?'#ff8a24':'#87939d','font-size':'11','font-family':'Inter,Arial'},String(i+1));const target=svgEl(root,'rect',{x:x-((right-left)/15)/2,y:top,width:(right-left)/15,height:bottom-top,fill:'transparent','data-round':i});target.style.cursor='pointer';target.addEventListener('mouseenter',()=>updateRound(i));target.addEventListener('click',()=>updateRound(i));target.addEventListener('focus',()=>updateRound(i));target.setAttribute('tabindex','0');target.setAttribute('aria-label','Rodyti '+(i+1)+' turo rezultatus');target.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();updateRound(i)}})}
+ for(let i=0;i<TOTAL_ROUNDS;i++){const x=px(i);if(i===0||i===TOTAL_ROUNDS-1||i%Math.max(1,Math.ceil(TOTAL_ROUNDS/8))===0)svgEl(root,'text',{x,y:337,'text-anchor':'middle',fill:i===selectedRound?'#ff8a24':'#87939d','font-size':'11','font-family':'Inter,Arial'},String(i+1));const target=svgEl(root,'rect',{x:x-((right-left)/Math.max(1,TOTAL_ROUNDS-1))/2,y:top,width:(right-left)/Math.max(1,TOTAL_ROUNDS-1),height:bottom-top,fill:'transparent','data-round':i});target.style.cursor='pointer';target.addEventListener('mouseenter',()=>updateRound(i));target.addEventListener('click',()=>updateRound(i));target.addEventListener('focus',()=>updateRound(i));target.setAttribute('tabindex','0');target.setAttribute('aria-label','Rodyti '+(i+1)+' turo rezultatus');target.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();updateRound(i)}})}
  const focusX=px(selectedRound);svgEl(root,'line',{x1:focusX,y1:top,x2:focusX,y2:bottom,stroke:'#ff8a24','stroke-dasharray':'4 6','stroke-width':1.4,opacity:'.9'});
  // Draw lines after hit areas so hover remains available on their curves.
  for(const t of teams.filter(t=>selected.has(t.id))){const coords=t.scores.map((_,i)=>[px(i),py(metricValue(t,i))]);const d=coords.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');svgEl(root,'path',{d,fill:'none',stroke:t.color,'stroke-width':10,opacity:'.29',filter:'url(#lineGlow)','stroke-linecap':'round','pointer-events':'none'});svgEl(root,'path',{d,fill:'none',stroke:t.color,'stroke-width':2.8,'stroke-linejoin':'round','stroke-linecap':'round','pointer-events':'none'});coords.forEach(([x,y],i)=>{if(i===selectedRound){svgEl(root,'circle',{cx:x,cy:y,r:6.5,fill:t.color,stroke:'#111418','stroke-width':2,'pointer-events':'none'});svgEl(root,'circle',{cx:x,cy:y,r:10,fill:'none',stroke:t.color,opacity:'.38','pointer-events':'none'})}})}
  // Invisible transparent controls above lines for easy pointer interaction.
- for(let i=0;i<TOTAL_ROUNDS;i++){const target=svgEl(root,'rect',{x:px(i)-((right-left)/15)/2,y:top,width:(right-left)/15,height:bottom-top,fill:'transparent','data-round':i});target.style.cursor='crosshair';target.addEventListener('mouseenter',()=>updateRound(i));target.addEventListener('click',()=>updateRound(i))}
+ for(let i=0;i<TOTAL_ROUNDS;i++){const target=svgEl(root,'rect',{x:px(i)-((right-left)/Math.max(1,TOTAL_ROUNDS-1))/2,y:top,width:(right-left)/Math.max(1,TOTAL_ROUNDS-1),height:bottom-top,fill:'transparent','data-round':i});target.style.cursor='crosshair';target.addEventListener('mouseenter',()=>updateRound(i));target.addEventListener('click',()=>updateRound(i))}
  svgEl(root,'text',{x:14,y:20,fill:'#a6b0bb','font-size':'10','font-family':'Inter,Arial','font-weight':'700'},mode==='rank'?'VIETA':mode==='total'?'SUKAUPTI FPTS':'TURO FPTS');svgEl(root,'text',{x:(left+right)/2,y:356,'text-anchor':'middle',fill:'#a6b0bb','font-size':'10','font-family':'Inter,Arial','font-weight':'700'},'TURAI');
  detail();
 }
@@ -479,7 +481,7 @@ async function refresh(){
     if(current){t.name=current.team_name||t.name;t.owner=current.owner_name||t.owner;}
     t.scores.splice(0,t.scores.length,...rounds.map(n=>scored.get(t.id+":"+n)));
     t.history.splice(0);t.ranks.splice(0);let total=0;
-    for(const v of t.scores){total+=v;t.history.push(Math.round(total*100)/100);}
+    for(const [i,v] of t.scores.entries()){total+=v;t.history.push(Math.round((total+officialTotalAdjustment(t.id,i+1))*100)/100);}
     t.total=t.history.at(-1);
    });
    for(let r=0;r<TOTAL_ROUNDS;r++){
@@ -495,7 +497,7 @@ async function refresh(){
   if($("dataStatus"))$("dataStatus").textContent="LIVE · "+TOTAL_ROUNDS+" / 38 TURŲ";
  }catch(err){
   console.warn("FANTASY RAMB2026: naudojami paskutiniai patvirtinti duomenys",err);
-  if($("dataStatus"))$("dataStatus").textContent="PASKUTINIAI DUOMENYS · 16 TURŲ";
+  if($("dataStatus"))$("dataStatus").textContent="PASKUTINIAI DUOMENYS · 17 TURŲ";
  }
 }
 refresh();
@@ -503,6 +505,6 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()}
 setInterval(()=>{if(!document.hidden)refresh()},90000);
 })();
 </script>
-<script src="assets/progress-analytics.js?v=arena-20261214" defer></script>
+<script src="assets/progress-analytics.js?v=arena-20261217-r17" defer></script>
 </body>
 </html>
