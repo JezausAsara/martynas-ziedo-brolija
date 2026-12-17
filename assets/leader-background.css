@@ -1,0 +1,87 @@
+/* Leader-sensitive championship backdrop for Arena Orange.
+   The original seven-player basketball image is never replaced or removed.
+   It remains visible below the winner's softly blended character portrait. */
+#home.hero {
+  --hero-leader-ambient: rgba(255,138,36,.19);
+}
+#home .hero-leader-layer {
+  position:absolute;
+  z-index:1;
+  top:0;
+  right:0;
+  bottom:0;
+  width: min(52%, 840px);
+  overflow:hidden;
+  pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 29%,#000 88%,#000c 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 29%,#000 88%,#000c 100%);
+}
+#home .hero-leader-picture {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center 25%;
+  filter:saturate(.88) contrast(1.05) brightness(.9);
+  opacity:0;
+  transition:opacity .7s ease;
+}
+#home .hero-leader-picture.is-visible {
+  opacity:.82;
+}
+/* The current champion's already-approved dunk is still the primary artwork. */
+#home[data-leader="martynas"] .hero-leader-picture.is-visible {opacity:.12}
+#home.hero:before {
+  left:auto;
+  right:0;
+  width:80%;
+  z-index:2;
+  background:radial-gradient(ellipse at 84% 47%,var(--hero-leader-ambient),transparent 67%);
+}
+#home.hero:after {z-index:2}
+#home .hero-inner {z-index:3}
+#home .hero-background-preview-label {
+  position:absolute;
+  z-index:5;
+  top:15px;
+  right:18px;
+  max-width:42%;
+  padding:7px 10px;
+  border:1px solid #ff8a24a3;
+  background:#161b20e9;
+  color:#ffc286;
+  border-radius:6px;
+  font:700 10px/1.35 'Inter',sans-serif;
+  letter-spacing:.045em;
+  pointer-events:none;
+}
+@media (max-width:1120px) {
+  #home .hero-leader-layer {width:57%}
+}
+@media (max-width:850px) {
+  #home .hero-leader-layer {width:62%;opacity:.85}
+  #home.hero:before {width:100%}
+}
+@media (max-width:620px) {
+  /* On mobile the complete 7-player basketball scene stays at the top.
+     The leader's portrait is an understated background behind the title. */
+  #home .hero-leader-layer {
+    top:auto;
+    right:0;
+    bottom:0;
+    left:auto;
+    width:55%;
+    height:275px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%);
+    mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%);
+    opacity:.42;
+  }
+  #home .hero-leader-picture {object-position:center 18%}
+  #home.hero:before {bottom:0;height:35%}
+  #home .hero-background-preview-label {top:8px;right:8px;font-size:9px;max-width:65%}
+}
+@media (prefers-reduced-motion:reduce) {
+  #home .hero-leader-picture {transition:none}
+}
