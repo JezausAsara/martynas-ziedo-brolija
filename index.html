@@ -399,6 +399,7 @@ function updateSummary(){
  $("leadName").nextElementSibling.textContent=top.owner+" · 1 vieta";
  $("leadTotal").textContent=money(top.total);
  $("leadGap").textContent="+"+money(top.total-second.total);
+ $("home").dataset.leader=top.id;
  window.dispatchEvent(new CustomEvent("ramb:leader-change",{detail:{slug:top.id}}));
  $("completedRounds").textContent=TOTAL_ROUNDS;
  $("statsRoundCount").textContent=TOTAL_ROUNDS;
