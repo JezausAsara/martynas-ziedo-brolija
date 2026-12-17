@@ -624,8 +624,12 @@ let retries=0;
   function historyFor(x){
     const candidates=[...(aliases.get(norm(x.player_name))||[])];
     if(candidates.length===1)return verified.get(candidates[0]);
-    const exact=candidates.filter(k=>verified.get(k).get(n(x.round_no))?.club===club(x.euroleague_team));
-    return exact.length===1?verified.get(exact[0]):null;
+    const round=n(x.round_no), team=club(x.euroleague_team);
+    const exact=candidates.filter(k=>verified.get(k).get(round)?.club===team);
+    if(exact.length===1)return verified.get(exact[0]);
+    // Current screenshot supplies the club. Until the new Draft export arrives, match a unique preceding-round club only if none of the aliases have current-round records.
+    if(candidates.every(k=>!verified.get(k).has(round))){const prior=candidates.filter(k=>verified.get(k).get(round-1)?.club===team);if(prior.length===1)return verified.get(prior[0]);}
+    return null;
   }
   for(const x of raw){
     if(!x.counts_toward_team_total||!["starter","bench"].includes(x.roster_status)||x.fpts===null)continue;
